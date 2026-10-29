@@ -1,6 +1,6 @@
 # System Tools – notes for Claude
 
-Personal Android toolbox for rooted devices. Package `com.pagnchanak.systemtools`. Repo: `pagnchanak/android-system-tools`.
+Personal Android toolbox for rooted devices. Package `com.pagnchanak.systemtools`. Repo: `jaycee-h/android-system-tools`.
 
 ## Owner's standing rules
 

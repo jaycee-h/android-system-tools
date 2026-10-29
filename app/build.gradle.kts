@@ -23,7 +23,7 @@ android {
             ?: rootProject.file("version.txt").readText().trim()
         // Release channel this build belongs to; the updater follows it by default.
         buildConfigField("String", "CHANNEL", "\"${providers.environmentVariable("CHANNEL").orNull ?: "dev"}\"")
-        buildConfigField("String", "GITHUB_REPO", "\"pagnchanak/android-system-tools\"")
+        buildConfigField("String", "GITHUB_REPO", "\"jaycee-h/android-system-tools\"")
     }
 
     // CI writes the keystore from repo secrets (KEYSTORE_BASE64, KEYSTORE_PASSWORD). Without them,

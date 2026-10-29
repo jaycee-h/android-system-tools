@@ -2,6 +2,8 @@
 
 A personal Android toolbox for rooted devices, built feature by feature.
 
+[<img src="https://raw.githubusercontent.com/jaycee-h/jaycee-h.github.io/main/site/get-it-on-fdroid.png" alt="Get it on F-Droid" height="60">](https://jaycee-h.github.io/)
+
 - Kotlin + Jetpack Compose, Material 3 Expressive with Monet dynamic color (Android 12+)
 - Root access via [libsu](https://github.com/topjohnwu/libsu) (works with Magisk, KernelSU, APatch)
 - minSdk 29 (Android 10), targetSdk 37
@@ -58,6 +60,13 @@ Release builds are signed in CI with a key held in repo secrets (`KEYSTORE_BASE6
   turn on the check at launch, and check/install manually. The app finds the release through the GitHub API
   and falls back to `update.json` when the API limit is reached; the APK checksum is verified before installing.
   Updates need the repo's releases to be publicly downloadable.
+
+## Install
+
+- **F-Droid:** open **https://jaycee-h.github.io/** on your phone and tap the **Get it on F-Droid** badge, or add
+  `https://jaycee-h.github.io/repo` to F-Droid, Droid-ify or Neo Store. Fingerprint:
+  `1BDCB444EB7C5E4B1B5BF62809B942F532C6E0E486306ACBDD78B467B8F57227`. Only stable releases are listed there.
+- **GitHub releases:** download the APK from Releases (Latest is stable, `dev` is the rolling pre-release).
 
 ## Adding a tool
 
