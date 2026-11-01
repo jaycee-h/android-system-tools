@@ -18,7 +18,8 @@ import kotlinx.coroutines.launch
 enum class PowerFilter(val label: String) {
     All("All"),
     Unrestricted("No restrictions"),
-    Smart("Smart"),
+    Smart("Battery saver"),
+    Restricted("Restricted"),
 }
 
 data class HyperPowerState(
@@ -44,6 +45,7 @@ data class HyperPowerState(
                     PowerFilter.All -> true
                     PowerFilter.Unrestricted -> mode == BatteryMode.NoRestrictions
                     PowerFilter.Smart -> mode == BatteryMode.Smart
+                    PowerFilter.Restricted -> mode == BatteryMode.CloseAfter10Min || mode == BatteryMode.RestrictBackground
                 } &&
                 (query.isBlank() || app.label.contains(query, true) || app.packageName.contains(query, true))
         }

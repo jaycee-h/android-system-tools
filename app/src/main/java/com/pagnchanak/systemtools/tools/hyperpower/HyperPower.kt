@@ -5,9 +5,11 @@ import com.pagnchanak.systemtools.root.RootShell
 import com.pagnchanak.systemtools.root.shellQuote
 
 /** HyperOS "Battery saver" mode of an app (Settings > Apps > App > Battery saver). */
-enum class BatteryMode(val value: String, val label: String) {
-    Smart("miuiAuto", "Smart"),
-    NoRestrictions("noRestrict", "No restrictions");
+enum class BatteryMode(val value: String, val label: String, val description: String) {
+    NoRestrictions("noRestrict", "No restrictions", "Battery saver doesn't restrict the app's activity"),
+    Smart("miuiAuto", "Battery saver (recommended)", "HyperOS decides per app and keeps important processes going"),
+    CloseAfter10Min("restrictBg", "Close after 10 minutes", "Close the app after 10 minutes of background activity"),
+    RestrictBackground("noBg", "Restrict background apps", "Block the app's background activity");
 
     companion object {
         fun fromValue(value: String?): BatteryMode? = entries.firstOrNull { it.value == value }
@@ -91,10 +93,12 @@ object HyperPower {
         val where = "\"pkgName='$pkg' AND userId=$userId\""
         val now = System.currentTimeMillis()
         val existing = read(pkg, userId).rawMode != null
+        // "Close after 10 minutes" is stored with its delay in bgDelayMin.
+        val delay = if (mode == BatteryMode.CloseAfter10Min) " --bind bgDelayMin:i:10" else ""
         val write = if (existing) {
-            RootShell.run("content update --uri $TABLE --bind bgControl:s:${mode.value} --bind lastConfigured:l:$now --where $where")
+            RootShell.run("content update --uri $TABLE --bind bgControl:s:${mode.value} --bind lastConfigured:l:$now$delay --where $where")
         } else {
-            RootShell.run("content insert --uri $TABLE --bind userId:i:$userId --bind pkgName:s:$pkg --bind bgControl:s:${mode.value} --bind lastConfigured:l:$now")
+            RootShell.run("content insert --uri $TABLE --bind userId:i:$userId --bind pkgName:s:$pkg --bind bgControl:s:${mode.value} --bind lastConfigured:l:$now$delay")
         }
         // Only the main user's list is mirrored in the system setting.
         if (userId == 0) updateNoRestrictList(pkg, add = mode == BatteryMode.NoRestrictions)
