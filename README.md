@@ -14,6 +14,7 @@ A personal Android toolbox for rooted devices, built feature by feature.
 | --- | --- |
 | App Systemizer | Systemize user apps (priv-app or app) and de-systemize system apps (keep as user app, or remove completely), all through one module. Applies on reboot, revertible. |
 | Work Profile Apps | Enable any installed app in the work profile (or another user) with `pm install-existing`, no store needed. |
+| HyperOS Power | Per-app Battery saver mode (Smart / No restrictions), auto-start, background-run and battery-optimization rules on HyperOS/MIUI. Every change is read back, so a rule PowerKeeper ignores is reported as failed. |
 | Root Shell | Run commands as root and view the output |
 
 ### How systemizing works

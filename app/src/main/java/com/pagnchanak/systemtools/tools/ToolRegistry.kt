@@ -1,9 +1,11 @@
 package com.pagnchanak.systemtools.tools
 
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.BatteryChargingFull
 import androidx.compose.material.icons.filled.InstallMobile
 import androidx.compose.material.icons.filled.Terminal
 import androidx.compose.material.icons.filled.Work
+import com.pagnchanak.systemtools.tools.hyperpower.HyperPowerScreen
 import com.pagnchanak.systemtools.tools.profiles.ProfileAppsScreen
 import com.pagnchanak.systemtools.tools.shell.ShellScreen
 import com.pagnchanak.systemtools.tools.systemizer.SystemizerScreen
@@ -24,6 +26,13 @@ object ToolRegistry {
             description = "Add installed apps to your work profile",
             icon = Icons.Filled.Work,
             content = { ProfileAppsScreen(onBack = it) },
+        ),
+        Tool(
+            id = "hyperpower",
+            title = "HyperOS Power",
+            description = "Battery saver, auto-start and background rules per app",
+            icon = Icons.Filled.BatteryChargingFull,
+            content = { HyperPowerScreen(onBack = it) },
         ),
         Tool(
             id = "shell",
