@@ -9,6 +9,7 @@ navigationCompose = "2.10.2"
 materialIconsExtended = "1.7.8"
 material3 = "1.5.0-beta02"
 libsu = "6.0.0"
+termux = "v0.118.0"
 
 [libraries]
 androidx-core-ktx = { module = "androidx.core:core-ktx", version.ref = "coreKtx" }
@@ -23,6 +24,8 @@ androidx-compose-ui-tooling-preview = { module = "androidx.compose.ui:ui-tooling
 androidx-compose-material3 = { module = "androidx.compose.material3:material3", version.ref = "material3" }
 androidx-compose-material-icons-extended = { module = "androidx.compose.material:material-icons-extended", version.ref = "materialIconsExtended" }
 libsu-core = { module = "com.github.topjohnwu.libsu:core", version.ref = "libsu" }
+# Termux terminal emulator + view (the Root Shell is a real terminal on a PTY)
+termux-terminal-view = { module = "com.github.termux.termux-app:terminal-view", version.ref = "termux" }
 
 [plugins]
 android-application = { id = "com.android.application", version.ref = "agp" }

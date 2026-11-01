@@ -74,4 +74,5 @@ dependencies {
     debugImplementation(libs.androidx.compose.ui.tooling)
 
     implementation(libs.libsu.core)
+    implementation(libs.termux.terminal.view)
 }
