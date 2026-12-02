@@ -2,13 +2,15 @@ package com.pagnchanak.systemtools.tools
 
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.BatteryChargingFull
+import androidx.compose.material.icons.filled.Dashboard
 import androidx.compose.material.icons.filled.InstallMobile
-import androidx.compose.material.icons.filled.RestartAlt
+import androidx.compose.material.icons.filled.Home
 import androidx.compose.material.icons.filled.Terminal
 import androidx.compose.material.icons.filled.Work
 import com.pagnchanak.systemtools.tools.hyperpower.HyperPowerScreen
 import com.pagnchanak.systemtools.tools.profiles.ProfileAppsScreen
 import com.pagnchanak.systemtools.tools.restartui.RestartUiScreen
+import com.pagnchanak.systemtools.tools.restartui.UiTarget
 import com.pagnchanak.systemtools.tools.shell.ShellScreen
 import com.pagnchanak.systemtools.tools.systemizer.SystemizerScreen
 
@@ -37,11 +39,18 @@ object ToolRegistry {
             content = { HyperPowerScreen(onBack = it) },
         ),
         Tool(
-            id = "restartui",
-            title = "Restart UI",
-            description = "Restart System UI or the launcher without a reboot",
-            icon = Icons.Filled.RestartAlt,
-            content = { RestartUiScreen(onBack = it) },
+            id = "restart_systemui",
+            title = "Restart System UI",
+            description = "Restart the status bar, notification shade and lock screen",
+            icon = Icons.Filled.Dashboard,
+            content = { RestartUiScreen(target = UiTarget.SystemUi, onBack = it) },
+        ),
+        Tool(
+            id = "restart_launcher",
+            title = "Restart launcher",
+            description = "Restart the home screen and Recents (default launcher)",
+            icon = Icons.Filled.Home,
+            content = { RestartUiScreen(target = UiTarget.Launcher, onBack = it) },
         ),
         Tool(
             id = "shell",
