@@ -3,11 +3,13 @@ package com.pagnchanak.systemtools.tools
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.BatteryChargingFull
 import androidx.compose.material.icons.filled.Dashboard
+import androidx.compose.material.icons.filled.GetApp
 import androidx.compose.material.icons.filled.InstallMobile
 import androidx.compose.material.icons.filled.Home
 import androidx.compose.material.icons.filled.Terminal
 import androidx.compose.material.icons.filled.Work
 import com.pagnchanak.systemtools.tools.hyperpower.HyperPowerScreen
+import com.pagnchanak.systemtools.tools.installer.ForceInstallScreen
 import com.pagnchanak.systemtools.tools.profiles.ProfileAppsScreen
 import com.pagnchanak.systemtools.tools.restartui.RestartUiScreen
 import com.pagnchanak.systemtools.tools.restartui.UiTarget
@@ -23,6 +25,13 @@ object ToolRegistry {
             description = "Turn user apps into system apps and back",
             icon = Icons.Filled.InstallMobile,
             content = { SystemizerScreen(onBack = it) },
+        ),
+        Tool(
+            id = "forceinstall",
+            title = "Force Install APK",
+            description = "Install downgrades, test-only and old-target APKs",
+            icon = Icons.Filled.GetApp,
+            content = { ForceInstallScreen(onBack = it) },
         ),
         Tool(
             id = "profiles",
