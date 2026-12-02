@@ -36,6 +36,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.viewinterop.AndroidView
 import androidx.lifecycle.viewmodel.compose.viewModel
+import com.termux.view.TerminalView
 
 /**
  * Root shell as a real terminal (Termux's emulator on a PTY running `su`),
