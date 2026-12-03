@@ -121,8 +121,8 @@ fun ForceInstallScreen(onBack: () -> Unit, viewModel: ForceInstallViewModel = vi
                     GroupedListItem(
                         index = i + 1,
                         count = rows.size + 1,
-                        headline = { Text(value) },
-                        supporting = { Text(label, color = MaterialTheme.colorScheme.onSurfaceVariant) },
+                        headline = { Text(label) },
+                        supporting = { Text(value, color = MaterialTheme.colorScheme.onSurfaceVariant) },
                     )
                 }
             }
@@ -177,6 +177,15 @@ fun ForceInstallScreen(onBack: () -> Unit, viewModel: ForceInstallViewModel = vi
                             }
                         }
                         val isSystem = installed?.isSystem == true
+                        if ("CONFLICTING_PROVIDER" in outcome.output) {
+                            Text(
+                                "Another installed app already declares the same content provider, so Android allows only one of the two. " +
+                                    "This usually means the APK is meant to replace that app (for example POCO Launcher replaces the HyperOS launcher). " +
+                                    "No install option can get around it; the other app would have to be removed first.",
+                                style = MaterialTheme.typography.bodySmall,
+                                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                            )
+                        }
                         when {
                             outcome.success || outcome.failure == InstallFailure.Other -> Unit
                             isSystem -> Text(
