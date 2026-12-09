@@ -1,6 +1,7 @@
 package com.pagnchanak.systemtools.tools
 
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.AppSettingsAlt
 import androidx.compose.material.icons.filled.BatteryChargingFull
 import androidx.compose.material.icons.filled.Dashboard
 import androidx.compose.material.icons.filled.GetApp
@@ -8,6 +9,7 @@ import androidx.compose.material.icons.filled.InstallMobile
 import androidx.compose.material.icons.filled.Home
 import androidx.compose.material.icons.filled.Terminal
 import androidx.compose.material.icons.filled.Work
+import com.pagnchanak.systemtools.tools.appcontrol.AppControlScreen
 import com.pagnchanak.systemtools.tools.hyperpower.HyperPowerScreen
 import com.pagnchanak.systemtools.tools.installer.ForceInstallScreen
 import com.pagnchanak.systemtools.tools.profiles.ProfileAppsScreen
@@ -25,6 +27,13 @@ object ToolRegistry {
             description = "Turn user apps into system apps and back",
             icon = Icons.Filled.InstallMobile,
             content = { SystemizerScreen(onBack = it) },
+        ),
+        Tool(
+            id = "appcontrol",
+            title = "App Control",
+            description = "Force enable or disable apps and set default Phone/SMS apps",
+            icon = Icons.Filled.AppSettingsAlt,
+            content = { AppControlScreen(onBack = it) },
         ),
         Tool(
             id = "forceinstall",

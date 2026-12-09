@@ -13,6 +13,7 @@ A personal Android toolbox for rooted devices, built feature by feature.
 | Tool | Description |
 | --- | --- |
 | App Systemizer | Systemize user apps (priv-app or app) and de-systemize system apps (keep as user app, or remove completely), all through one module. Applies on reboot, revertible. |
+| App Control | Force-enable (restoring system apps removed for the user) or disable any app, set default Phone/SMS/Home/Browser/Assistant apps, and one-tap presets to switch between Xiaomi and Google Phone & Messages. Changes are read back; critical system packages can't be disabled. |
 | Force Install APK | Install an APK (or base + splits) with root: allows downgrades, test-only and old-target-SDK APKs. Shows new vs installed version and whether the signing key matches. If Android still refuses, it can reinstall keeping data (downgrade) or uninstall first (different key, data lost), backing up the installed APKs and restoring them if the install fails. |
 | Work Profile Apps | Enable any installed app in the work profile (or another user) with `pm install-existing`, no store needed. |
 | HyperOS Power | Per-app Battery saver mode (Smart / No restrictions), auto-start, background-run and battery-optimization rules on HyperOS/MIUI. Every change is read back, so a rule PowerKeeper ignores is reported as failed. |
